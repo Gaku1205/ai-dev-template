@@ -125,7 +125,7 @@ jobs:
           fi
           cp "$RUNNER_TEMP/inflight.md" inflight.md
           if [ -d .git ]; then echo "inflight.md" >> .git/info/exclude; fi
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         id: claude
         continue-on-error: true
         env:
@@ -218,7 +218,7 @@ jobs:
           echo "作業回数の上限に届いて、結果が無い：$more"
           echo "more=$more" >> "$GITHUB_OUTPUT"
       # 上限を増やしたやり直し（1回だけ）。指示は上と同じで、最後に「2回目であること・読む量を絞ること」を足してある
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         id: claude_more
         if: ${{ !cancelled() && steps.turns.outputs.more == 'true' }}
         continue-on-error: true
