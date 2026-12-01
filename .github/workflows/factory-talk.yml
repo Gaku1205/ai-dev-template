@@ -92,7 +92,7 @@ jobs:
             echo "ai=true" >> "$GITHUB_OUTPUT"
           fi
       # 文で書かれた返事を、AIが「どれを選んだか・質問の答え・注文」に読み替える（ファイルを書くだけ）
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         if: steps.reply.outputs.ai == 'true'
         continue-on-error: true
         with:
@@ -193,7 +193,7 @@ jobs:
           key: ja-fonts-apt-${{ runner.os }}-v1
       - name: 手順書とスクリプトを読み取り専用にする
         run: chmod -R a-w .github .claude CLAUDE.md AGENTS.md
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         continue-on-error: true
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -212,7 +212,7 @@ jobs:
         id: review1
         if: ${{ !cancelled() && (env.NEXT == 'looks' || env.NEXT == 'mocks') }}
         run: .github/scripts/design-review.sh prepare talk "$NEXT"
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
         id: judge1
         if: ${{ !cancelled() && steps.review1.outputs.ok == 'true' }}
         continue-on-error: true
