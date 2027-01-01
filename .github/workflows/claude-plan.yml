@@ -125,7 +125,7 @@ jobs:
           fi
           cp "$RUNNER_TEMP/inflight.md" inflight.md
           if [ -d .git ]; then echo "inflight.md" >> .git/info/exclude; fi
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: claude
         continue-on-error: true
         env:
@@ -218,7 +218,7 @@ jobs:
           echo "作業回数の上限に届いて、結果が無い：$more"
           echo "more=$more" >> "$GITHUB_OUTPUT"
       # 上限を増やしたやり直し（1回だけ）。指示は上と同じで、最後に「2回目であること・読む量を絞ること」を足してある
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: claude_more
         if: ${{ !cancelled() && steps.turns.outputs.more == 'true' }}
         continue-on-error: true
@@ -355,7 +355,7 @@ jobs:
         if: steps.app-key.outputs.pem != ''
         # 鍵が作れなくても（秘密鍵の貼り間違いなど）止めずに PIPELINE_TOKEN で続ける。Doctor が ❌ で知らせる
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.PIPELINE_APP_ID }}
           private-key: ${{ steps.app-key.outputs.pem }}
