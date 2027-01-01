@@ -89,7 +89,7 @@ jobs:
           detail="$(printf '%s' "$BODY" | tr -d '\r' | grep -v '^DETAIL_END$' | head -c 3000 | iconv -c -f utf-8 -t utf-8)"
           { echo 'detail<<DETAIL_END'; printf '%s\n' "$detail"; echo 'DETAIL_END'; } >> "$GITHUB_OUTPUT"
       # AIは名前・言語・説明を決めて、ファイルに書くだけ（ほかの操作は許さない。鍵も渡さない）
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: claude
         if: github.event_name == 'issues'
         continue-on-error: true
@@ -177,7 +177,7 @@ jobs:
         with:
           fetch-depth: 1
       # 撮影（shot.mjs）は Node 22 以上が要る。撮影は ubuntu-latest に入っている Chrome を使う
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       # ゲームは、ブラウザの技術で作って Electron で exe にする雛形（examples/game）に切り替えてから作る。
@@ -261,7 +261,7 @@ jobs:
             list="${SENDER},${SENDER%\[bot\]}"
           fi
           echo "list=$list" >> "$GITHUB_OUTPUT"
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: designer
         continue-on-error: true
         with:
@@ -289,7 +289,7 @@ jobs:
         id: check1
         if: ${{ !cancelled() }}
         run: .github/scripts/factory-checks.sh
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: fixer
         continue-on-error: true
         if: ${{ !cancelled() && steps.check1.outputs.ok == 'false' && steps.check1.outputs.site == 'true' }}
@@ -320,7 +320,7 @@ jobs:
             詳しいメモ（オーナーと相談して決めた事・注文があれば、ここに入っている）：
             ${{ needs.plan.outputs.detail }}
         run: .github/scripts/design-review.sh prepare site
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: judge1
         if: ${{ !cancelled() && steps.review1.outputs.ok == 'true' }}
         continue-on-error: true
@@ -347,7 +347,7 @@ jobs:
           if [ -d public ]; then cp -R public "$b/public"; fi
           if [ -f docs/design.md ] && [ ! -L docs/design.md ]; then cp docs/design.md "$b/design.md"; fi
           echo "ok=true" >> "$GITHUB_OUTPUT"
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: jfix
         if: ${{ !cancelled() && steps.snapshot.outputs.ok == 'true' }}
         continue-on-error: true
@@ -386,7 +386,7 @@ jobs:
             詳しいメモ（オーナーと相談して決めた事・注文があれば、ここに入っている）：
             ${{ needs.plan.outputs.detail }}
         run: .github/scripts/design-review.sh prepare site
-      - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         id: judge2
         if: ${{ !cancelled() && steps.review2.outputs.ok == 'true' }}
         continue-on-error: true
@@ -586,7 +586,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # デザイン担当が入れた道具（GSAP・three.js など）を、新しいリポジトリの package.json に入れる
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
